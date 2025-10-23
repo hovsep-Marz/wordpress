@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Slider</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            padding: 40px 0;
+        }
+
+        .slider-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            padding: 40px 0;
+        }
+
+        .slider-wrapper {
+            display: flex;
+            animation: scroll 20s linear infinite;
+        }
+
+        .slider-wrapper:hover {
+            animation-play-state: paused;
+        }
+
+        .logo-slide {
+            min-width: 200px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 30px;
+        }
+
+        .logo-slide img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: grayscale(100%);
+            opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+
+        .logo-slide img:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        /* White gradient overlays to fade images at edges */
+        .slider-container::before,
+        .slider-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 200px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .slider-container::before {
+            left: 0;
+            background: linear-gradient(to right,
+                rgba(255, 255, 255, 1) 0%,
+                rgba(255, 255, 255, 0.8) 30%,
+                rgba(255, 255, 255, 0) 100%);
+        }
+
+        .slider-container::after {
+            right: 0;
+            background: linear-gradient(to left,
+                rgba(255, 255, 255, 1) 0%,
+                rgba(255, 255, 255, 0.8) 30%,
+                rgba(255, 255, 255, 0) 100%);
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 24px;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .slider-container::before,
+            .slider-container::after {
+                width: 100px;
+            }
+
+            .logo-slide {
+                min-width: 150px;
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="section-title">As Featured In</div>
+    <div class="slider-container">
+        <div class="slider-wrapper">
+            <!-- First set of logos -->
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/FUTURISIM-logo.png" alt="Futurism">
+            </div>
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/BUSTLE-logo.png" alt="Bustle">
+            </div>
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/BUSINESS-INSIDER-logo.png" alt="Business Insider">
+            </div>
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/ALLURE-logo.png" alt="Allure">
+            </div>
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/YAHOO-logo.png" alt="Yahoo">
+            </div>
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/US-NEWS-logo.png" alt="US News">
+            </div>
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/USA-TODAY-logo.png" alt="USA Today">
+            </div>
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/TODAY-logo.png" alt="Today">
+            </div>
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/THE-ATLANTIC-logo.png" alt="The Atlantic">
+            </div>
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/NBC-logo.png" alt="NBC">
+            </div>
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/LG-TIMES-logo.png" alt="LA Times">
+            </div>
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/HUFF-POST-logo.png" alt="HuffPost">
+            </div>
+
+            <!-- Duplicate set for seamless loop -->
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/FUTURISIM-logo.png" alt="Futurism">
+            </div>
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/BUSTLE-logo.png" alt="Bustle">
+            </div>
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/BUSINESS-INSIDER-logo.png" alt="Business Insider">
+            </div>
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/ALLURE-logo.png" alt="Allure">
+            </div>
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/YAHOO-logo.png" alt="Yahoo">
+            </div>
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/US-NEWS-logo.png" alt="US News">
+            </div>
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/USA-TODAY-logo.png" alt="USA Today">
+            </div>
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/TODAY-logo.png" alt="Today">
+            </div>
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/THE-ATLANTIC-logo.png" alt="The Atlantic">
+            </div>
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/NBC-logo.png" alt="NBC">
+            </div>
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/LG-TIMES-logo.png" alt="LA Times">
+            </div>
+            <div class="logo-slide">
+                <img src="https://trustedskinreviews.com/wp-content/uploads/2025/02/HUFF-POST-logo.png" alt="HuffPost">
+            </div>
+        </div>
+    </div>
+</body>
+</html>
