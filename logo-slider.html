@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Slider - Infinite Loop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .slider-container {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slider-container::before,
+        .slider-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 200px;
+            height: 100%;
+            z-index: 2;
+        }
+
+        .slider-container::before {
+            left: 0;
+            background: linear-gradient(to right, rgba(102, 126, 234, 1), transparent);
+        }
+
+        .slider-container::after {
+            right: 0;
+            background: linear-gradient(to left, rgba(118, 75, 162, 1), transparent);
+        }
+
+        .slider-track {
+            display: flex;
+            width: max-content;
+            animation: scroll 30s linear infinite;
+        }
+
+        .slider-track:hover {
+            animation-play-state: paused;
+        }
+
+        .logo-item {
+            flex-shrink: 0;
+            width: 200px;
+            height: 120px;
+            margin: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .logo-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-item img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: grayscale(100%);
+            transition: filter 0.3s ease;
+        }
+
+        .logo-item:hover img {
+            filter: grayscale(0%);
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .title {
+            text-align: center;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 1.8rem;
+                top: 30px;
+            }
+
+            .logo-item {
+                width: 150px;
+                height: 100px;
+                margin: 0 20px;
+            }
+
+            .slider-container::before,
+            .slider-container::after {
+                width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1 class="title">Featured In</h1>
+
+    <div class="slider-container">
+        <div class="slider-track">
+            <!-- First set of logos -->
+            <div class="logo-item">
+                <img src="ALLURE-logo.png" alt="Allure">
+            </div>
+            <div class="logo-item">
+                <img src="BUSINESS-INSIDER-logo.png" alt="Business Insider">
+            </div>
+            <div class="logo-item">
+                <img src="BUSTLE-logo.png" alt="Bustle">
+            </div>
+            <div class="logo-item">
+                <img src="FUTURISIM-logo.png" alt="Futurism">
+            </div>
+            <div class="logo-item">
+                <img src="HUFF-POST-logo.png" alt="Huffington Post">
+            </div>
+            <div class="logo-item">
+                <img src="LG-TIMES-logo.png" alt="LA Times">
+            </div>
+            <div class="logo-item">
+                <img src="NBC-logo.png" alt="NBC">
+            </div>
+            <div class="logo-item">
+                <img src="THE-ATLANTIC-logo.png" alt="The Atlantic">
+            </div>
+            <div class="logo-item">
+                <img src="TODAY-logo.png" alt="Today">
+            </div>
+            <div class="logo-item">
+                <img src="US-NEWS-logo.png" alt="US News">
+            </div>
+            <div class="logo-item">
+                <img src="USA-TODAY-logo.png" alt="USA Today">
+            </div>
+            <div class="logo-item">
+                <img src="YAHOO-logo.png" alt="Yahoo">
+            </div>
+
+            <!-- Duplicate set for seamless infinite loop -->
+            <div class="logo-item">
+                <img src="ALLURE-logo.png" alt="Allure">
+            </div>
+            <div class="logo-item">
+                <img src="BUSINESS-INSIDER-logo.png" alt="Business Insider">
+            </div>
+            <div class="logo-item">
+                <img src="BUSTLE-logo.png" alt="Bustle">
+            </div>
+            <div class="logo-item">
+                <img src="FUTURISIM-logo.png" alt="Futurism">
+            </div>
+            <div class="logo-item">
+                <img src="HUFF-POST-logo.png" alt="Huffington Post">
+            </div>
+            <div class="logo-item">
+                <img src="LG-TIMES-logo.png" alt="LA Times">
+            </div>
+            <div class="logo-item">
+                <img src="NBC-logo.png" alt="NBC">
+            </div>
+            <div class="logo-item">
+                <img src="THE-ATLANTIC-logo.png" alt="The Atlantic">
+            </div>
+            <div class="logo-item">
+                <img src="TODAY-logo.png" alt="Today">
+            </div>
+            <div class="logo-item">
+                <img src="US-NEWS-logo.png" alt="US News">
+            </div>
+            <div class="logo-item">
+                <img src="USA-TODAY-logo.png" alt="USA Today">
+            </div>
+            <div class="logo-item">
+                <img src="YAHOO-logo.png" alt="Yahoo">
+            </div>
+        </div>
+    </div>
+</body>
+</html>
